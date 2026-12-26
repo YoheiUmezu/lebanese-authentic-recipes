@@ -34,7 +34,7 @@
         {
           "slug": "tabbouleh",
           "orig": "تبّولة",
-          "translit": "tabbūla",
+          "translit": "tabbūle",
           "kana": "タブーレ",
           "desc": "パセリとブルグルのレモン風味サラダ",
           "title_ja": "タブーレ（パセリとブルグルのレモン風味サラダ）"
@@ -100,8 +100,8 @@
           "orig": "لبنة",
           "translit": "labna",
           "kana": "ラブネ",
-          "desc": "水切りヨーグルトのクリームチーズ状の乳製品",
-          "title_ja": "ラブネ（水切りヨーグルトのクリームチーズ状の乳製品）"
+          "desc": "にんにくとミントを混ぜた水切りヨーグルトのディップ",
+          "title_ja": "ラブネ（にんにくとミントを混ぜた水切りヨーグルトのディップ）"
         }
       ]
     },
@@ -124,8 +124,8 @@
           "orig": "ورق عنب",
           "translit": "waraq ʿinab",
           "kana": "ワラク・エナブ",
-          "desc": "米と香草をぶどうの葉で巻いて煮た料理",
-          "title_ja": "ワラク・エナブ（米と香草をぶどうの葉で巻いて煮た料理）"
+          "desc": "米とひよこ豆と香草をぶどうの葉で巻き、レモンとオリーブ油で煮た料理",
+          "title_ja": "ワラク・エナブ（米とひよこ豆と香草をぶどうの葉で巻き、レモンとオリーブ油で煮た料理）"
         },
         {
           "slug": "foul-medames",
@@ -145,11 +145,11 @@
         },
         {
           "slug": "kafta",
-          "orig": "كفتة",
-          "translit": "kafta",
+          "orig": "كفتة مشوية",
+          "translit": "kafta mashwiyye",
           "kana": "カフタ",
-          "desc": "香草入りの羊挽き肉の串焼き",
-          "title_ja": "カフタ（香草入りの羊挽き肉の串焼き）"
+          "desc": "香辛料とパセリを混ぜた挽き肉の串焼き",
+          "title_ja": "カフタ（香辛料とパセリを混ぜた挽き肉の串焼き）"
         },
         {
           "slug": "shish-taouk",
@@ -236,8 +236,8 @@
           "orig": "هندباء بزيت",
           "translit": "hindbā bi-zayt",
           "kana": "ヒンダベ",
-          "desc": "野草ヒンダベと焼き玉ねぎのオリーブ油炒め",
-          "title_ja": "ヒンダベ（野草ヒンダベと焼き玉ねぎのオリーブ油炒め）"
+          "desc": "ゆでたタンポポの葉と玉ねぎのオリーブ油炒め",
+          "title_ja": "ヒンダベ（ゆでたタンポポの葉と玉ねぎのオリーブ油炒め）"
         },
         {
           "slug": "salatet-raheb",
@@ -340,8 +340,8 @@
           "orig": "سمكة حرّة",
           "translit": "samaka ḥarra",
           "kana": "サムケ・ハッラ",
-          "desc": "コリアンダーと唐辛子の辛い焼き魚",
-          "title_ja": "サムケ・ハッラ（コリアンダーと唐辛子の辛い焼き魚）"
+          "desc": "焼き魚にタヒニと松の実の辛いソースをかけた料理",
+          "title_ja": "サムケ・ハッラ（焼き魚にタヒニと松の実の辛いソースをかけた料理）"
         },
         {
           "slug": "manakish-jibneh",
@@ -356,8 +356,8 @@
           "orig": "لحم بعجين",
           "translit": "laḥm bi-ʿajīn",
           "kana": "ラハム・ビ・アジーン",
-          "desc": "味つけ羊挽き肉をのせた小さな平焼きパン",
-          "title_ja": "ラハム・ビ・アジーン（味つけ羊挽き肉をのせた小さな平焼きパン）"
+          "desc": "味つけ挽き肉をのせた小さな平焼きパン",
+          "title_ja": "ラハム・ビ・アジーン（味つけ挽き肉をのせた小さな平焼きパン）"
         },
         {
           "slug": "sfiha-baalbakiyeh",
@@ -388,8 +388,8 @@
           "orig": "شوربة عدس",
           "translit": "shūrbat ʿadas",
           "kana": "ショルバット・アダス",
-          "desc": "レンズ豆のスープ",
-          "title_ja": "ショルバット・アダス（レンズ豆のスープ）"
+          "desc": "レンズ豆とフダンソウのレモンとにんにくのスープ",
+          "title_ja": "ショルバット・アダス（レンズ豆とフダンソウのレモンとにんにくのスープ）"
         },
         {
           "slug": "shorbet-kishk",
@@ -518,6 +518,163 @@
           "kana": "ラヤーリー・ルブナーン",
           "desc": "セモリナのプディングにクリームを重ねた菓子",
           "title_ja": "ラヤーリー・ルブナーン（セモリナのプディングにクリームを重ねた菓子）"
+        },
+        {
+          "slug": "bayd-ala-toum",
+          "orig": "بيض على توم",
+          "translit": "bayḍ ʿala tūm",
+          "kana": "ベイド・アラ・トゥーム",
+          "desc": "にんにくの葉を炒めて卵でとじた朝食",
+          "title_ja": "ベイド・アラ・トゥーム（にんにくの葉を炒めて卵でとじた朝食）",
+          "note": "出典の綴り “Bayd ala Toum”"
+        },
+        {
+          "slug": "zaatar-mix",
+          "orig": "زعتر",
+          "translit": "zaʿtar",
+          "kana": "ザータル",
+          "desc": "乾燥タイムとスマックとごまの混合香辛料",
+          "title_ja": "ザータル（乾燥タイムとスマックとごまの混合香辛料）"
+        },
+        {
+          "slug": "musaqqaa-batinjan",
+          "orig": "مسقّعة باذنجان",
+          "translit": "musaqqaʿat bātinjān",
+          "kana": "ムサッカア・バティンジャーン",
+          "desc": "なすとトマトの冷たい煮込み",
+          "title_ja": "ムサッカア・バティンジャーン（なすとトマトの冷たい煮込み）",
+          "note": "出典の綴り “Musakka3at Batinjan”"
+        },
+        {
+          "slug": "marshousheh",
+          "orig": "مرشوشة",
+          "translit": "marshūshe",
+          "kana": "マルシューシェ",
+          "desc": "キャベツとブルグルの唐辛子炒め煮",
+          "title_ja": "マルシューシェ（キャベツとブルグルの唐辛子炒め煮）",
+          "note": "出典の綴り “Marshoosheh”（発音 mur-shoo-she）"
+        },
+        {
+          "slug": "batata-bi-kizbara",
+          "orig": "بطاطا بالكزبرة",
+          "translit": "baṭāṭa bi-kizbara",
+          "kana": "バターター・ビ・キズバラ",
+          "desc": "じゃがいものにんにくとパクチー炒め",
+          "title_ja": "バターター・ビ・キズバラ（じゃがいものにんにくとパクチー炒め）",
+          "note": "出典 URL の綴り “batata kizbra”（kizbara＝コリアンダー）"
+        },
+        {
+          "slug": "salatet-zaatar",
+          "orig": "سلطة زعتر",
+          "translit": "salaṭat zaʿtar",
+          "kana": "サラタット・ザータル",
+          "desc": "生の野生タイムのサラダ",
+          "title_ja": "サラタット・ザータル（生の野生タイムのサラダ）"
+        },
+        {
+          "slug": "shawarma-lahm",
+          "orig": "شاورما لحمة",
+          "translit": "shāwirma laḥme",
+          "kana": "シャワルマ・ラフメ",
+          "desc": "漬けた牛肉を焼いてほぐし、ピタで巻いた料理",
+          "title_ja": "シャワルマ・ラフメ（漬けた牛肉を焼いてほぐし、ピタで巻いた料理）",
+          "note": "牛肉版。鶏肉版は shawarma-djej"
+        },
+        {
+          "slug": "shawarma-djej",
+          "orig": "شاورما دجاج",
+          "translit": "shāwirma djēj",
+          "kana": "シャワルマ・ジャージュ",
+          "desc": "漬けた鶏肉を焼いてほぐし、ピタで巻いた料理",
+          "title_ja": "シャワルマ・ジャージュ（漬けた鶏肉を焼いてほぐし、ピタで巻いた料理）",
+          "note": "鶏肉版。牛肉版は shawarma-lahm"
+        },
+        {
+          "slug": "djej-mishwi",
+          "orig": "دجاج مشوي",
+          "translit": "djēj mishwī",
+          "kana": "ジャージュ・ミシュウィ",
+          "desc": "レモンと酢とにんにくに漬けた焼き鶏",
+          "title_ja": "ジャージュ・ミシュウィ（レモンと酢とにんにくに漬けた焼き鶏）",
+          "note": "出典の綴り “Djej Mishweh” に従う（旧シードの farouj-mishwi と同じ料理）"
+        },
+        {
+          "slug": "yakhnet-batata",
+          "orig": "يخنة بطاطا",
+          "translit": "yakhnet baṭāṭa",
+          "kana": "ヤフネット・バターター",
+          "desc": "牛肉とじゃがいものトマト煮込み",
+          "title_ja": "ヤフネット・バターター（牛肉とじゃがいものトマト煮込み）",
+          "note": "出典は英語題のみ。アラビア語名は採録者が付けた（ヤフネ＝煮込み）"
+        },
+        {
+          "slug": "fasolia-bi-lahme",
+          "orig": "فاصوليا بلحمة",
+          "translit": "fāṣūliya bi-laḥme",
+          "kana": "ファソリア・ビ・ラフメ",
+          "desc": "牛肉と赤いんげん豆の煮込み、米を添えて",
+          "title_ja": "ファソリア・ビ・ラフメ（牛肉と赤いんげん豆の煮込み、米を添えて）"
+        },
+        {
+          "slug": "fasolia-bi-zait",
+          "orig": "فاصوليا بزيت",
+          "translit": "fāṣūliya bi-zayt",
+          "kana": "ファソリア・ビ・ザイト",
+          "desc": "赤いんげん豆のオリーブ油煮込み",
+          "title_ja": "ファソリア・ビ・ザイト（赤いんげん豆のオリーブ油煮込み）"
+        },
+        {
+          "slug": "ashta",
+          "orig": "قشطة",
+          "translit": "qishṭa",
+          "kana": "アシュタ",
+          "desc": "牛乳から作る濃厚なクロテッドクリーム",
+          "title_ja": "アシュタ（牛乳から作る濃厚なクロテッドクリーム）",
+          "note": "出典の説明：クラシカル・アラビア語の kashta、口語で ashta"
+        },
+        {
+          "slug": "maacaron-bi-toum",
+          "orig": "معكرون بثوم",
+          "translit": "maʿkarōn bi-thūm",
+          "kana": "マアクローン・ビ・トゥーム",
+          "desc": "手でつくる麺とじゃがいものにんにくレモン和え",
+          "title_ja": "マアクローン・ビ・トゥーム（手でつくる麺とじゃがいものにんにくレモン和え）",
+          "note": "出典の綴り “Maacaron / Maacroun bi Toum”"
+        },
+        {
+          "slug": "kibbet-batata",
+          "orig": "كبة بطاطا",
+          "translit": "kibbet baṭāṭa",
+          "kana": "キッベト・バターター",
+          "desc": "四旬節に作る、じゃがいもとひよこ豆の焼きキッベ",
+          "title_ja": "キッベト・バターター（四旬節に作る、じゃがいもとひよこ豆の焼きキッベ）",
+          "note": "出典の英語題は “Kibbeh Aat’aa”（四旬節のじゃがいものキッベ）"
+        },
+        {
+          "slug": "mujaddara-bi-fasolia",
+          "orig": "مجدّرة بالفاصوليا",
+          "translit": "mujaddara bi-l-fāṣūliya",
+          "kana": "ムジャッダラ・ビ・ファソリア",
+          "desc": "赤いんげん豆とブルグルの煮込み",
+          "title_ja": "ムジャッダラ・ビ・ファソリア（赤いんげん豆とブルグルの煮込み）"
+        },
+        {
+          "slug": "batata-mleayeh",
+          "orig": "بطاطا مقلاية",
+          "translit": "baṭāṭa mleʾāye",
+          "kana": "バターター・ムレアーイェ",
+          "desc": "じゃがいもと玉ねぎの唐辛子入りトマト煮",
+          "title_ja": "バターター・ムレアーイェ（じゃがいもと玉ねぎの唐辛子入りトマト煮）",
+          "note": "出典のローマ字 “Mle’aayeh” からの推定（アラビア文字は採録者が補った）"
+        },
+        {
+          "slug": "kishk-el-foukara",
+          "orig": "كشك الفقراء",
+          "translit": "kishk al-fuqarāʾ",
+          "kana": "キシュク・エル・フカラ",
+          "desc": "オレンジフラワーウォーターのミルクプディングにナッツを重ねた菓子",
+          "title_ja": "キシュク・エル・フカラ（オレンジフラワーウォーターのミルクプディングにナッツを重ねた菓子）",
+          "note": "出典の綴り “Kishk el Foukara”。発酵ブルグルのキシュクとは別物（ミルクプディング）"
         }
       ]
     }

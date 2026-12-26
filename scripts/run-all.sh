@@ -13,6 +13,8 @@ step "1-3/6 normalize → SQLite + integrity check → JSON export"
 node pipeline/cli.mjs all --source "$SRC"
 step "4/6 WebP generation (sample placeholders under lebanese/)"
 node media/generate.mjs
+# image_key follows the photos that now exist under web/public/media/lebanese/recipes (a photo's recipe points at recipes/<slug>.webp, the rest at a category fallback): re-export (idempotent).
+node pipeline/cli.mjs all --source "$SRC" > /dev/null
 step "5/6 tests"
 npm test --silent
 step "6/6 web production build"

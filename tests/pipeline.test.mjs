@@ -107,7 +107,7 @@ test('dictionary: every entry has label_ja / label_ar (Arabic script) / translit
   const r = buildResolver(dict);
   // kana / katakana / Arabic (with and without vowel marks) / transliteration / English / French all land on the same canonical
   const cases = { 'ひよこ豆': 'chickpea', 'ヒヨコマメ': 'chickpea', 'حمّص': 'chickpea', 'حمص': 'chickpea', 'chickpeas': 'chickpea', 'pois chiches': 'chickpea', 'ḥummuṣ': 'chickpea', 'タヒニ': 'tahini', 'タヒーニ': 'tahini', 'طحينة': 'tahini', 'tahina': 'tahini', 'ṭaḥīna': 'tahini',
-    'ブルグル': 'bulgur-fine', 'burghul': 'bulgur-fine', 'ざくろ糖蜜': 'pomegranate-molasses', 'dibs rumman': 'pomegranate-molasses', 'スマック': 'sumac', 'سماق': 'sumac', 'ざあたる': 'zaatar', 'za\'atar': 'zaatar', 'ラブネ': 'labneh', 'لبنة': 'labneh', 'オールスパイス': 'allspice', 'seven spice': 'allspice',
+    'ブルグル': 'bulgur-fine', 'burghul': 'bulgur-fine', 'ざくろ糖蜜': 'pomegranate-molasses', 'dibs rumman': 'pomegranate-molasses', 'スマック': 'sumac', 'سماق': 'sumac', 'ざあたる': 'zaatar', 'za\'atar': 'zaatar', 'ラブネ': 'labneh', 'لبنة': 'labneh', 'オールスパイス': 'allspice', 'seven spice': 'seven-spice', 'baharat': 'seven-spice', 'ghee': 'ghee', 'ギー': 'ghee', 'kidney beans': 'kidney-bean', 'heavy cream': 'whipping-cream',
     'ひよこ豆（乾燥）200g': 'chickpea', '2 cups dried chickpeas': null, 'extra virgin olive oil': 'olive-oil', 'ぱせり': 'parsley', 'معدنوس': 'parsley', 'شمندر': null };
   for (const [raw, want] of Object.entries(cases)) { if (want !== null) assert.equal(r.resolve(raw), want, raw); }
   assert.equal(r.resolve('ブルグル（細挽き）'), 'bulgur-fine');
@@ -165,7 +165,8 @@ test('titles: title_ja = カタカナ読み（説明）, title_orig is Arabic sc
   const seeds = summarizeSeeds(read('collector/seeds.txt'));
   const seedSlugs = new Set(seeds.valid.map((s) => s.slug));
   for (const slug of seedSlugs) assert.ok(covered.has(slug), `seed ${slug} missing in title-readings`);
-  assert.equal(covered.size, seedSlugs.size);
+  // stage 2 adds dishes that were found only in the collected pages (they are not seed hints): the table covers at least every seed
+  assert.ok(covered.size >= seedSlugs.size);
   for (const i of groups.flatMap((g) => g.items)) {
     assert.match(i.kana, KANA_RE, i.slug);
     assert.equal(i.title_ja, `${i.kana}（${i.desc}）`, i.slug);

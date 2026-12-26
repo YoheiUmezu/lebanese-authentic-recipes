@@ -1,8 +1,8 @@
-# シード状況（第1段階の存在確認）
+# シード状況（第1段階の存在確認と第2段階の追加）
 
-`collector/seeds.txt` には **62** 料理・**88** 行（重複を除いた URL は **85**）を載せた。各 URL は第1段階で通常の HTTP HEAD/GET により **HTTP 200 を確認済み**（本文は保存していない）。
+`collector/seeds.txt` には **62** 料理・**107** 行（重複を除いた URL は **104**）を載せた。各 URL は第1段階で通常の HTTP HEAD/GET により **HTTP 200 を確認済み**（本文は保存していない）。
 
-収集（本文・画像の取得）は第2段階で、VPN（NordVPN レバノン WireGuard）経由のコレクタだけが行う。
+収集（本文・画像の取得）は VPN（NordVPN キプロス出口）経由のコレクタだけが行った。第2段階の結果: Wikipedia（en/ar）と Wikibooks は CAPTCHA を返したため、回避せずスキップした（50 URL が host-blocked、3 URL が skipped-wall）。取得できたのは Mama's Lebanese Kitchen の 51 ページ。
 
 ## 地域別（料理数）
 
@@ -44,13 +44,17 @@
 | en.wikipedia.org | 39 | reference |
 | ar.wikipedia.org | 4 | reference |
 | en.wikibooks.org | 10 | reference |
-| mamaslebanesekitchen.com | 32 | blog |
+| mamaslebanesekitchen.com | 51 | blog |
 
 ## 共有ページと説明のみのページ
 
 - Wikipedia の Kibbeh（揚げ／天板焼き）、Manakish（ザアタル／チーズ）、Kashk（キシュク／キシュクのスープ）は1ページが複数料理を扱う。料理ごとに1行ずつ載せ、コレクタは同じ URL を1回だけ取得する。
 - 料理の約3分の1（約21件）は、Wikipedia の説明のみのページしか見つからず、作り方の手順を持たない。手順が無い料理は第2段階の抽出で `needs_review` のまま残り、採用は手順のある出典がそろったものに限る。
 - Mama's Lebanese Kitchen のページのうち、題名に Easy／simplified を含むフムスとバクラヴァ、別料理だったバタタ・ハッラの Batata w Toum は外した。ヴィーガン表示のページ（ぶどうの葉の包み、ムダルダラ、レンズ豆スープ、オクラ、キッベト・ラヒブ）は、元来肉を使わない料理なので載せ、アレンジ版は本文の判定（authenticity filter）で落とす。
+
+## 第2段階で追加した URL
+
+Wikipedia が取れなかったため、Mama's Lebanese Kitchen のサイトマップから、伝統的なレバノン料理のページ 19 URL を `collector/seeds.txt` の末尾に追加して再度収集した（ヒント行を持たないので、料理数 `**62**` には数えていない。料理名・読みは `data/title-readings.json` に、採録の結果は `docs/curation-report.md` にある）。
 
 ## 外した候補（存在確認で良いページが無かった）
 

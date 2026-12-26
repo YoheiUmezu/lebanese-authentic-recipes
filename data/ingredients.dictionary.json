@@ -36,25 +36,9 @@
       "オールスパイス（粉）",
       "toute-épice",
       "pimento",
-      "bhar",
-      "bharat",
       "bahar helou",
       "baharat helweh",
-      "بهار",
-      "بهارات",
-      "بهار حلو",
-      "seven spices",
-      "7 spice",
-      "sab'a baharat",
-      "sabaa baharat",
-      "lebanese seven spice",
-      "seven-spice",
-      "سبع بهارات",
-      "baharat",
-      "سبعة بهارات",
-      "ミックススパイス",
-      "セブンスパイス",
-      "バハーラート"
+      "بهار حلو"
     ]
   },
   "almond": {
@@ -82,8 +66,7 @@
       "aniseed",
       "graines d'anis",
       "يانسون مطحون",
-      "star anise",
-      "fennel"
+      "star anise"
     ]
   },
   "arugula": {
@@ -146,12 +129,24 @@
     "aliases": [
       "ふくらし粉",
       "levure chimique",
+      "بيكنج صودا"
+    ]
+  },
+  "baking-soda": {
+    "label_ja": "重曹",
+    "label_ar": "بيكربونات الصوديوم",
+    "translit": "bīkarbūnāt aṣ-ṣūdiyūm",
+    "category": "bread",
+    "aliases": [
+      "ベーキングソーダ",
+      "炭酸水素ナトリウム",
       "baking soda",
-      "重曹",
+      "bicarbonate of soda",
       "bicarbonate",
+      "sodium bicarbonate",
       "bicarbonate de soude",
-      "بيكنج صودا",
-      "soda"
+      "soda",
+      "صودا"
     ]
   },
   "basil": {
@@ -219,6 +214,19 @@
       "فلفل"
     ]
   },
+  "breadcrumbs": {
+    "label_ja": "パン粉",
+    "label_ar": "فتات الخبز",
+    "translit": "fatāt al-khubz",
+    "category": "bread",
+    "aliases": [
+      "bread crumbs",
+      "breadcrumbs",
+      "chapelure",
+      "ground bread",
+      "fatat khubz"
+    ]
+  },
   "bulgur-coarse": {
     "label_ja": "ブルグル（粗挽き）",
     "label_ar": "برغل خشن",
@@ -256,18 +264,11 @@
     "translit": "zubda",
     "category": "dairy",
     "aliases": [
-      "ギー",
       "バター（無塩）",
       "beurre",
       "zebde",
       "zibde",
       "unsalted butter",
-      "ghee",
-      "samneh",
-      "سمنة",
-      "سمن",
-      "samne",
-      "clarified butter",
       "ghi",
       "smen"
     ]
@@ -555,12 +556,7 @@
       "kashta",
       "clotted cream",
       "crème épaisse",
-      "kaymak",
-      "heavy cream",
-      "double cream",
-      "crème fraîche",
-      "生クリーム",
-      "fresh cream"
+      "kaymak"
     ]
   },
   "cucumber": {
@@ -725,6 +721,25 @@
       "フール"
     ]
   },
+  "fennel-seed": {
+    "label_ja": "フェンネルシード",
+    "label_ar": "شمر",
+    "translit": "shamar",
+    "category": "spice",
+    "aliases": [
+      "ういきょう",
+      "フェンネル",
+      "fennel",
+      "fennel seed",
+      "fennel seeds",
+      "ground fennel",
+      "fenouil",
+      "shumar",
+      "shoumar",
+      "shomar",
+      "شومر"
+    ]
+  },
   "freekeh": {
     "label_ja": "フリーカ",
     "label_ar": "فريكة",
@@ -747,10 +762,60 @@
       "ガーリック",
       "garlic cloves",
       "ail",
-      "toum",
-      "tum",
-      "ثومة",
-      "thoum"
+      "ثومة"
+    ]
+  },
+  "garlic-leaves": {
+    "label_ja": "にんにくの葉（青にんにく）",
+    "label_ar": "ثوم أخضر",
+    "translit": "thūm akhḍar",
+    "category": "vegetable",
+    "aliases": [
+      "葉にんにく",
+      "にんにくの芽",
+      "青にんにく",
+      "garlic leaves",
+      "green garlic",
+      "garlic greens",
+      "garlic scapes",
+      "ail vert",
+      "toum akhdar",
+      "toum ekhdar",
+      "أوراق الثوم"
+    ]
+  },
+  "ghee": {
+    "label_ja": "ギー（澄ましバター）",
+    "label_ar": "سمنة",
+    "translit": "samna",
+    "category": "dairy",
+    "aliases": [
+      "ギー",
+      "澄ましバター",
+      "ghee",
+      "clarified butter",
+      "samneh",
+      "samne",
+      "samna",
+      "beurre clarifié",
+      "سمن",
+      "سمن بلدي"
+    ]
+  },
+  "ginger": {
+    "label_ja": "しょうが（粉）",
+    "label_ar": "زنجبيل",
+    "translit": "zanjabīl",
+    "category": "spice",
+    "aliases": [
+      "ジンジャー",
+      "ジンジャーパウダー",
+      "粉しょうが",
+      "ginger",
+      "ground ginger",
+      "ginger powder",
+      "gingembre",
+      "zanjabil"
     ]
   },
   "grape-leaves": {
@@ -804,10 +869,7 @@
       "haricots verts",
       "loubieh",
       "lubieh",
-      "fasolia",
-      "fasoulia",
       "فاصوليا خضراء",
-      "فاصوليا",
       "ルビエ",
       "ファソリア",
       "loubieh bi zeit"
@@ -923,6 +985,33 @@
       "كنافة ناعمة",
       "pâte de kunafa",
       "カダイフ"
+    ]
+  },
+  "kidney-bean": {
+    "label_ja": "赤いんげん豆（ファソリア）",
+    "label_ar": "فاصوليا حمراء",
+    "translit": "fāṣūliya ḥamrāʾ",
+    "category": "legume",
+    "aliases": [
+      "レッドキドニービーンズ",
+      "ピント豆",
+      "うずら豆",
+      "インゲン豆",
+      "kidney beans",
+      "kidney bean",
+      "red beans",
+      "red kidney beans",
+      "haricot beans",
+      "haricots rouges",
+      "pinto beans",
+      "pinto bean",
+      "fasolia",
+      "fasoulia",
+      "fasoolia",
+      "fassoulia",
+      "fasolia hamra",
+      "فاصوليا",
+      "فاصولياء"
     ]
   },
   "kishk": {
@@ -1114,6 +1203,22 @@
       "baby eggplants",
       "小なす",
       "ミニなす"
+    ]
+  },
+  "marjoram": {
+    "label_ja": "マジョラム",
+    "label_ar": "مردقوش",
+    "translit": "mardaqūsh",
+    "category": "herb",
+    "aliases": [
+      "マージョラム",
+      "マヨラナ",
+      "marjoram",
+      "sweet marjoram",
+      "marjolaine",
+      "mardakoush",
+      "mardkoush",
+      "مردكوش"
     ]
   },
   "markouk": {
@@ -1345,6 +1450,21 @@
       "moi zaher"
     ]
   },
+  "oregano": {
+    "label_ja": "オレガノ",
+    "label_ar": "أوريغانو",
+    "translit": "ūrīghānū",
+    "category": "herb",
+    "aliases": [
+      "ハナハッカ",
+      "oregano",
+      "dried oregano",
+      "origan",
+      "origanum",
+      "oregano ground",
+      "اوريغانو"
+    ]
+  },
   "paprika": {
     "label_ja": "パプリカパウダー",
     "label_ar": "فلفل حلو",
@@ -1357,7 +1477,6 @@
       "felfel helo",
       "felfel hlou",
       "papryka",
-      "فلفل أحمر حلو",
       "ground red pepper",
       "red pepper powder",
       "فلفل أحمر مطحون"
@@ -1554,6 +1673,21 @@
       "patates"
     ]
   },
+  "powdered-sugar": {
+    "label_ja": "粉砂糖",
+    "label_ar": "سكر ناعم",
+    "translit": "sukkar nāʿim",
+    "category": "sweet",
+    "aliases": [
+      "icing sugar",
+      "powdered sugar",
+      "confectioners sugar",
+      "confectioners’ sugar",
+      "sucre glace",
+      "sukkar naem",
+      "سكر بودرة"
+    ]
+  },
   "purslane": {
     "label_ja": "スベリヒユ",
     "label_ar": "بقلة",
@@ -1598,6 +1732,23 @@
       "sultanas",
       "raisin sec",
       "zbib"
+    ]
+  },
+  "red-bell-pepper": {
+    "label_ja": "赤パプリカ（赤ピーマン）",
+    "label_ar": "فليفلة حمراء",
+    "translit": "fulayfila ḥamrāʾ",
+    "category": "vegetable",
+    "aliases": [
+      "赤ピーマン",
+      "赤いピーマン",
+      "red pepper",
+      "red peppers",
+      "red bell pepper",
+      "sweet red pepper",
+      "poivron rouge",
+      "felfle hamra",
+      "فلفل أحمر حلو"
     ]
   },
   "red-lentil": {
@@ -1753,6 +1904,38 @@
       "زيت السمسم"
     ]
   },
+  "seven-spice": {
+    "label_ja": "セブンスパイス（バハーラート）",
+    "label_ar": "سبع بهارات",
+    "translit": "sabʿ bahārāt",
+    "category": "spice",
+    "aliases": [
+      "七種スパイス",
+      "レバノン七味",
+      "ミックススパイス",
+      "セブンスパイス",
+      "バハーラート",
+      "バハラット",
+      "bhar",
+      "bharat",
+      "baharat",
+      "baharat mix",
+      "seven spices",
+      "7 spices",
+      "7 spice",
+      "lebanese 7 spices",
+      "lebanese seven spice",
+      "lebanese seven spices",
+      "arabic 7 spices",
+      "sab'a baharat",
+      "sabaa baharat",
+      "seven-spice",
+      "سبعة بهارات",
+      "بهارات",
+      "بهار",
+      "épices libanaises"
+    ]
+  },
   "shanklish": {
     "label_ja": "シャンクリーシュ（熟成チーズ）",
     "label_ar": "شنكليش",
@@ -1825,12 +2008,9 @@
       "グラニュー糖",
       "白砂糖",
       "上白糖",
-      "粉砂糖",
       "sucre",
       "granulated sugar",
       "caster sugar",
-      "icing sugar",
-      "سكر ناعم",
       "sukar",
       "sokkar"
     ]
@@ -1933,6 +2113,27 @@
       "دبس بندورة",
       "رب الطماطم",
       "tomato concentrate"
+    ]
+  },
+  "toum-sauce": {
+    "label_ja": "トゥーム（にんにくソース）",
+    "label_ar": "معجون الثوم",
+    "translit": "maʿjūn ath-thūm",
+    "category": "condiment",
+    "aliases": [
+      "トゥーム",
+      "ガーリックソース",
+      "にんにくペースト",
+      "toum",
+      "toum sauce",
+      "toum paste",
+      "toom",
+      "garlic sauce",
+      "garlic paste",
+      "lebanese garlic paste",
+      "lebanese garlic sauce",
+      "sauce à l’ail",
+      "ثومية"
     ]
   },
   "turmeric": {
@@ -2052,6 +2253,24 @@
       "冷水"
     ]
   },
+  "wheat-berries": {
+    "label_ja": "小麦の粒（全粒）",
+    "label_ar": "قمح",
+    "translit": "qamḥ",
+    "category": "grain",
+    "aliases": [
+      "小麦粒",
+      "ウィートベリー",
+      "wheat berries",
+      "wheat grains",
+      "whole wheat grains",
+      "whole wheat",
+      "blé",
+      "qamh",
+      "amh",
+      "قمح كامل"
+    ]
+  },
   "wheat-flour": {
     "label_ja": "小麦粉",
     "label_ar": "طحين",
@@ -2070,6 +2289,26 @@
       "plain flour",
       "white flour",
       "farina"
+    ]
+  },
+  "whipping-cream": {
+    "label_ja": "生クリーム",
+    "label_ar": "كريمة",
+    "translit": "krīma",
+    "category": "dairy",
+    "aliases": [
+      "ホイップクリーム",
+      "乳脂肪の高いクリーム",
+      "heavy cream",
+      "whipping cream",
+      "double cream",
+      "fresh cream",
+      "crème fraîche",
+      "crème liquide",
+      "krema",
+      "كريمة طازجة",
+      "ハーフアンドハーフ",
+      "half and half"
     ]
   },
   "white-bean": {
@@ -2116,6 +2355,19 @@
       "tilapia",
       "sea bream",
       "mullet"
+    ]
+  },
+  "white-pepper": {
+    "label_ja": "白こしょう",
+    "label_ar": "فلفل أبيض",
+    "translit": "filfil abyaḍ",
+    "category": "spice",
+    "aliases": [
+      "ホワイトペッパー",
+      "white pepper",
+      "ground white pepper",
+      "poivre blanc",
+      "felfel abyad"
     ]
   },
   "whole-wheat-flour": {

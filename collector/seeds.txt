@@ -273,3 +273,23 @@ https://mamaslebanesekitchen.com/vegetarian/green-beans-stew-olive-oil-loubieh-b
 
 # region=national area=- cat=sweets slug=layali-lubnan dish=ラヤーリー・ルブナーン
 https://mamaslebanesekitchen.com/desserts/lebanese-nights-recipe-layali-lubnan-dessert/
+# 追加シード（Wikipedia / Wikibooks が CAPTCHA で取得できなかったため、Mama's Lebanese Kitchen の伝統料理ページを追加）
+https://mamaslebanesekitchen.com/mezza/hummus-recipe-from-scratch/
+https://mamaslebanesekitchen.com/vegetarian/lebanese-vegetarian-potato-kibbe-recipe/
+https://mamaslebanesekitchen.com/dips/zaatar-recipe-wild-thyme-herb-mix/
+https://mamaslebanesekitchen.com/breakfast/lebanese-mint-omelet/
+https://mamaslebanesekitchen.com/meats/lebanese-potato-beef-stew/
+https://mamaslebanesekitchen.com/vegetarian/ashta-recipe-clotted-cream-rose-water/
+https://mamaslebanesekitchen.com/vegetarian/stew-beans-bulgur-onions-mujaddara-fasoulia/
+https://mamaslebanesekitchen.com/mezza/potatoes-saute-garlic-cilantro-batata-kizbra/
+https://mamaslebanesekitchen.com/mezza/hot-garlic-potatoes-recipe-toum/
+https://mamaslebanesekitchen.com/breakfast/scrambled-eggs-garlic-leaves-bayd-ala-toum/
+https://mamaslebanesekitchen.com/meats/fasolia-riz-beef-chili-stew-rice-recipe/
+https://mamaslebanesekitchen.com/mezza/lebanese-moussaka-recipe-sauteed-eggplant-musakka3at-batinjan/
+https://mamaslebanesekitchen.com/salads/green-wild-thyme-salad-recipe-salatat-zaatar/
+https://mamaslebanesekitchen.com/vegetarian/potato-sautee-onions-tomato-paste-batata-mleayeh/
+https://mamaslebanesekitchen.com/vegetarian/lebanese-noodles-garlic-recipe-maacroon-bi-toom/
+https://mamaslebanesekitchen.com/desserts/lebanese-baklava-recipe/
+https://mamaslebanesekitchen.com/mezza/marshoosheh-sautee-cabbage-recipe/
+https://mamaslebanesekitchen.com/vegetarian/kishk-el-foukara/
+https://mamaslebanesekitchen.com/desserts/lebanese-fruit-cocktail-recipe-rose-water-ashta-cream/

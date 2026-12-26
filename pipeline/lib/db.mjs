@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS recipes (
   region      TEXT NOT NULL CHECK (region IN ('beirut-coast','mount-lebanon','bekaa','north','south','national')),
   area        TEXT,
   region_basis TEXT NOT NULL,
-  source_kind TEXT NOT NULL CHECK (source_kind IN ('official','community','sample')),
+  source_kind TEXT NOT NULL CHECK (source_kind IN ('official','reference','blog','sample')),
   category    TEXT NOT NULL,
   authenticity_score INTEGER NOT NULL CHECK (typeof(authenticity_score) = 'integer' AND authenticity_score BETWEEN 1 AND 5),
   data_status TEXT NOT NULL CHECK (data_status IN ('sample','collected')),
@@ -60,7 +60,8 @@ export function openDb(file) {
   db.exec('PRAGMA journal_mode = DELETE; PRAGMA foreign_keys = OFF;');
   // The tables are a derived, fully re-synced store: a file from an older schema is rebuilt rather than altered.
   const existing = db.prepare("PRAGMA table_info('recipes')").all();
-  if (existing.length && !(existing.some((c) => c.name === 'area') && existing.some((c) => c.name === 'title_translit') && existing.some((c) => c.name === 'text_ja') && existing.some((c) => c.name === 'image_credit') && existing.some((c) => c.name === 'servings'))) {
+  const ddl = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='recipes'").get()?.sql ?? '';
+  if (existing.length && (!ddl.includes("'reference'") || !(existing.some((c) => c.name === 'area') && existing.some((c) => c.name === 'title_translit') && existing.some((c) => c.name === 'text_ja') && existing.some((c) => c.name === 'image_credit') && existing.some((c) => c.name === 'servings')))) {
     db.exec('DROP TABLE IF EXISTS recipe_ingredients; DROP TABLE IF EXISTS raw_sources; DROP TABLE IF EXISTS recipes; DROP TABLE IF EXISTS ingredients;');
   }
   db.exec(SCHEMA);

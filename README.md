@@ -2,21 +2,24 @@
 
 手持ちの食材から、**レバノンの伝統料理**を引く、個人用の PWA 辞典。食材を入れると、手持ちで作れる度合い（一致率）と不足食材が出る。時短・簡単・缶詰の代用・ヴィーガンへの置き換え・フュージョンなどのアレンジ料理は載せない。
 
-- 公開しない運用（Tailscale 内のみ）を前提にしたローカル配信。**現状は第1段階 = 実装一式・収集器・シード。** 収集（本文・画像の取得）は第2段階で、VPN（NordVPN キプロス）経由で一回限り行う。
+- 公開しない運用（Tailscale 内のみ）を前提にしたローカル配信。**現状は第2段階まで完了（採録 45 料理・写真・R2・本番ビルド）。** 収集は VPN（NordVPN キプロス）経由で一回限り行った。
 - 設計の下敷きは、同じ構成の別の料理辞典プロジェクト。技術スタックと運用の枠組みを引き継ぎ、データ・文言・デザイン・アイコン・検索（アラビア文字・転写）はレバノン向けに作り直している。
 
-## 状態（第1段階）
+## 状態（第2段階まで完了）
 
 | 項目 | 状態 |
 | --- | --- |
-| シード | **62 料理**・88 行（重複を除いた URL は 85）。すべて HTTP 200 を確認済み。内訳は [docs/seed-status.md](docs/seed-status.md) |
-| 料理の区分 | メゼ・前菜 10 / サラダ 4 / キッベ・肉料理 11 / 魚料理 2 / 煮込み 7 / 米・ブルグル料理 3 / パン・マナキーシュ 7 / スープ 3 / 伝統菓子 10 / 乳製品・保存食・ソース 5 |
-| 出典 | Wikipedia（en/ar）・Wikibooks Cookbook・Mama's Lebanese Kitchen。利用条件は [docs/sources.md](docs/sources.md) |
-| 食材辞書 | 126 食材（日本語・アラビア語・転写・別名） |
-| 料理名 | 62 件の読みと根拠 [docs/titles.md](docs/titles.md) |
-| 収集データ・写真 | **まだ無い**（写真の候補 20 料理分のメタデータのみ [docs/photo-candidates.md](docs/photo-candidates.md)）。`data/source/` の自作サンプル 10 件はテスト専用で、「サンプル」の帯付きでだけ画面に出る |
-| R2 | `web/public/config.js` の `R2_BASE_URL` 設定済み。**アップロードは実行していない** |
-| テスト | `npm test`、`npm run pwa:check` |
+| 採録 | **45 料理**（収集 51 ページから 6 件を除外）。選別の基準・除外理由・伝統度は [docs/curation-report.md](docs/curation-report.md) |
+| 地域 | 北部（トリポリ）1・全国／由来不特定 44。出典が由来を明記したものだけ地域を付けた |
+| 料理の区分 | メゼ 11 / サラダ 4 / キッベ・肉料理 8 / 魚料理 1 / 煮込み 8 / 米・ブルグル 3 / パン 1 / スープ 2 / 伝統菓子 4 / 保存食 3 |
+| 出典 | Mama's Lebanese Kitchen（要約・編集。工程は自分の言葉で書き直し、出典リンクを付与）。Wikipedia・Wikibooks は CAPTCHA のため取得できず。利用条件は [docs/sources.md](docs/sources.md) |
+| 食材辞書 | 142 食材（うち 96 を料理が参照）。正規名・別名・アラビア語・転写 |
+| 料理名 | 80 件の読みと根拠 [docs/titles.md](docs/titles.md) |
+| 写真 | Wikimedia Commons の実写 20 料理（CC0/PD/CC BY/CC BY-SA、`image_credit` 付き）。残り 25 料理は区分ごとの共通イラスト。Mama's の写真は使わない |
+| R2 | バケット `italian-recipe` の `lebanese/` に 186 点をアップロード済み（削除操作なし） |
+| テスト | `npm test`、`npm run pwa:check`、`npm run screenshots` |
+
+水・塩・氷は「任意」として数える（ほぼ誰の台所にもあるため、一致率を歪めない）。盛り付けや付け合わせも任意。詳細は [docs/curation-report.md](docs/curation-report.md)。
 
 ## 地域区分
 
@@ -112,7 +115,7 @@ npm test
 ## 配信・R2
 
 - 配信: `bash scripts/serve-local.sh` は `127.0.0.1:8094` のみ。公開は Tailscale 内に限る（Tailscale Serve :8448 → 127.0.0.1:8094、Funnel は使わない。`tailscale` コマンドはこのリポジトリのスクリプトから実行しない）。
-- 画像: R2 バケット `italian-recipe`（共用）の `lebanese/(recipes|ingredients|fallbacks)/` だけ。アップローダは `lebanese/` 以外のキーが 1 つでもあれば全体を拒否し（終了コード 3）、削除操作を持たず、既定は dry-run。`--wrangler` モードを残している。**第1段階では R2 へのアップロードを実行していない。**
+- 画像: R2 バケット `italian-recipe`（共用）の `lebanese/(recipes|ingredients|fallbacks)/` だけ。アップローダは `lebanese/` 以外のキーが 1 つでもあれば全体を拒否し（終了コード 3）、削除操作を持たず、既定は dry-run。`--wrangler` モードを残している。第2段階で 186 点をアップロード済み。
 - Docker: プロジェクト名・コンテナ・イメージはすべて `lebanese-recipes`（イメージ `lebanese-recipes-collector:local`）。`scripts/cleanup-docker.sh` はこのプロジェクトのリソースだけを消し、gluetun のイメージや他プロジェクトには触れない。`docker system prune` は使わない。
 
 ## デザイン

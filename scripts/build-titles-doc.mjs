@@ -21,8 +21,8 @@ for (const g of table.groups) L.push(`- **${g.basis}（${g.label}）** — ${g.n
 L.push('');
 for (const g of table.groups) {
   L.push(`## ${g.label}（${g.basis}・${g.items.length}件）`, '');
-  L.push('| slug | 原語（アラビア文字） | 転写 | カタカナ読み | 説明 |', '| --- | --- | --- | --- | --- |');
-  for (const i of g.items) L.push(`| ${i.slug} | ${i.orig} | ${i.translit} | ${i.kana} | ${i.desc} |`);
+  L.push('| slug | 原語（アラビア文字） | 転写 | カタカナ読み | 説明 | 備考 |', '| --- | --- | --- | --- | --- | --- |');
+  for (const i of g.items) L.push(`| ${i.slug} | ${i.orig} | ${i.translit} | ${i.kana} | ${i.desc} | ${i.note ?? ''} |`);
   L.push('');
 }
 fs.writeFileSync(path.join(ROOT, 'docs/titles.md'), L.join('\n'));
