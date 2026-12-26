@@ -1,0 +1,525 @@
+{
+  "_comment": "料理名の読み(カタカナ)と説明の根拠表。title_ja は「カタカナ読み（日本語の説明）」、title_orig は原語のアラビア文字、title_translit はラテン文字転写。apply-titles.mjs が data/source/*.json に適用し、docs/titles.md は build-titles-doc.mjs が生成する。",
+  "groups": [
+    {
+      "id": "established",
+      "basis": "established",
+      "label": "日本で定着した読み",
+      "note": "日本語の料理書・レバノン料理店・報道で表記がほぼ定まっている料理名。",
+      "items": [
+        {
+          "slug": "hummus",
+          "orig": "حمّص بالطحينة",
+          "translit": "ḥummuṣ bi-ṭaḥīna",
+          "kana": "フムス",
+          "desc": "ひよこ豆とタヒニのなめらかなペースト",
+          "title_ja": "フムス（ひよこ豆とタヒニのなめらかなペースト）"
+        },
+        {
+          "slug": "baba-ghanoush",
+          "orig": "بابا غنوج",
+          "translit": "bābā ghanūj",
+          "kana": "ババガヌーシュ",
+          "desc": "焼きなすを使った前菜のペースト",
+          "title_ja": "ババガヌーシュ（焼きなすを使った前菜のペースト）"
+        },
+        {
+          "slug": "falafel",
+          "orig": "فلافل",
+          "translit": "falāfil",
+          "kana": "ファラフェル",
+          "desc": "ひよこ豆と香草の揚げ団子",
+          "title_ja": "ファラフェル（ひよこ豆と香草の揚げ団子）"
+        },
+        {
+          "slug": "tabbouleh",
+          "orig": "تبّولة",
+          "translit": "tabbūla",
+          "kana": "タブーレ",
+          "desc": "パセリとブルグルのレモン風味サラダ",
+          "title_ja": "タブーレ（パセリとブルグルのレモン風味サラダ）"
+        },
+        {
+          "slug": "fattoush",
+          "orig": "فتّوش",
+          "translit": "fattūsh",
+          "kana": "ファトゥーシュ",
+          "desc": "揚げパンとスマックの野菜サラダ",
+          "title_ja": "ファトゥーシュ（揚げパンとスマックの野菜サラダ）"
+        },
+        {
+          "slug": "shawarma",
+          "orig": "شاورما",
+          "translit": "shāwirmā",
+          "kana": "シャワルマ",
+          "desc": "薄切り肉を重ねて焼き、削いで巻いた料理",
+          "title_ja": "シャワルマ（薄切り肉を重ねて焼き、削いで巻いた料理）"
+        },
+        {
+          "slug": "mujaddara",
+          "orig": "مجدّرة",
+          "translit": "mujaddara",
+          "kana": "ムジャッダラ",
+          "desc": "レンズ豆とブルグルと揚げ玉ねぎの料理",
+          "title_ja": "ムジャッダラ（レンズ豆とブルグルと揚げ玉ねぎの料理）"
+        },
+        {
+          "slug": "manakish-zaatar",
+          "orig": "مناقيش زعتر",
+          "translit": "manāqīsh zaʿtar",
+          "kana": "マナキーシュ・ザータル",
+          "desc": "ザータルとオリーブ油を塗った平焼きパン",
+          "title_ja": "マナキーシュ・ザータル（ザータルとオリーブ油を塗った平焼きパン）"
+        },
+        {
+          "slug": "baklava",
+          "orig": "بقلاوة",
+          "translit": "baqlāwa",
+          "kana": "バクラヴァ",
+          "desc": "ナッツを重ねたフィロ生地のシロップ菓子",
+          "title_ja": "バクラヴァ（ナッツを重ねたフィロ生地のシロップ菓子）"
+        },
+        {
+          "slug": "knafeh",
+          "orig": "كنافة",
+          "translit": "kunāfa",
+          "kana": "クナーファ",
+          "desc": "チーズに糸状の生地をのせて焼き、シロップをかけた菓子",
+          "title_ja": "クナーファ（チーズに糸状の生地をのせて焼き、シロップをかけた菓子）"
+        },
+        {
+          "slug": "maamoul",
+          "orig": "معمول",
+          "translit": "maʿmūl",
+          "kana": "マアムール",
+          "desc": "デーツやナッツを詰めたセモリナの焼き菓子",
+          "title_ja": "マアムール（デーツやナッツを詰めたセモリナの焼き菓子）"
+        },
+        {
+          "slug": "labneh",
+          "orig": "لبنة",
+          "translit": "labna",
+          "kana": "ラブネ",
+          "desc": "水切りヨーグルトのクリームチーズ状の乳製品",
+          "title_ja": "ラブネ（水切りヨーグルトのクリームチーズ状の乳製品）"
+        }
+      ]
+    },
+    {
+      "id": "standard",
+      "basis": "standard",
+      "label": "一般的な表記",
+      "note": "日本語の料理書やレストランで見られる表記があるが、揺れがある料理名。最も多い形を採った。",
+      "items": [
+        {
+          "slug": "moutabal",
+          "orig": "متبّل",
+          "translit": "mutabbal",
+          "kana": "ムタッバル",
+          "desc": "焼きなすとタヒニのなめらかなペースト",
+          "title_ja": "ムタッバル（焼きなすとタヒニのなめらかなペースト）"
+        },
+        {
+          "slug": "warak-enab",
+          "orig": "ورق عنب",
+          "translit": "waraq ʿinab",
+          "kana": "ワラク・エナブ",
+          "desc": "米と香草をぶどうの葉で巻いて煮た料理",
+          "title_ja": "ワラク・エナブ（米と香草をぶどうの葉で巻いて煮た料理）"
+        },
+        {
+          "slug": "foul-medames",
+          "orig": "فول مدمّس",
+          "translit": "fūl mudammas",
+          "kana": "フール・ムダンマス",
+          "desc": "煮たそら豆のレモンとオリーブ油和え",
+          "title_ja": "フール・ムダンマス（煮たそら豆のレモンとオリーブ油和え）"
+        },
+        {
+          "slug": "kibbeh-nayyeh",
+          "orig": "كبّة نيّة",
+          "translit": "kibba nayya",
+          "kana": "キッベ・ナイエ",
+          "desc": "生の羊肉とブルグルの練りもの",
+          "title_ja": "キッベ・ナイエ（生の羊肉とブルグルの練りもの）"
+        },
+        {
+          "slug": "kafta",
+          "orig": "كفتة",
+          "translit": "kafta",
+          "kana": "カフタ",
+          "desc": "香草入りの羊挽き肉の串焼き",
+          "title_ja": "カフタ（香草入りの羊挽き肉の串焼き）"
+        },
+        {
+          "slug": "shish-taouk",
+          "orig": "شيش طاووق",
+          "translit": "shīsh ṭāwūq",
+          "kana": "シーシュ・タウーク",
+          "desc": "ヨーグルトとにんにくに漬けた鶏の串焼き",
+          "title_ja": "シーシュ・タウーク（ヨーグルトとにんにくに漬けた鶏の串焼き）"
+        },
+        {
+          "slug": "mloukhieh",
+          "orig": "ملوخيّة",
+          "translit": "mulūkhiyya",
+          "kana": "ムルーヒーヤ",
+          "desc": "モロヘイヤとにんにく・コリアンダーの煮込み",
+          "title_ja": "ムルーヒーヤ（モロヘイヤとにんにく・コリアンダーの煮込み）"
+        },
+        {
+          "slug": "fatayer-sabanekh",
+          "orig": "فطاير سبانخ",
+          "translit": "faṭāyir sabānikh",
+          "kana": "ファタイヤ・サバーネク",
+          "desc": "ほうれん草とスマックの三角パイ",
+          "title_ja": "ファタイヤ・サバーネク（ほうれん草とスマックの三角パイ）"
+        },
+        {
+          "slug": "mhalabieh",
+          "orig": "مهلبيّة",
+          "translit": "muhallabiyya",
+          "kana": "ムハッラビーヤ",
+          "desc": "ミルクと米粉の冷たいプリン",
+          "title_ja": "ムハッラビーヤ（ミルクと米粉の冷たいプリン）"
+        },
+        {
+          "slug": "toum",
+          "orig": "ثوم",
+          "translit": "tūm",
+          "kana": "トゥーム",
+          "desc": "にんにくと油と酸味のなめらかなソース",
+          "title_ja": "トゥーム（にんにくと油と酸味のなめらかなソース）"
+        },
+        {
+          "slug": "muhammara",
+          "orig": "محمّرة",
+          "translit": "muḥammara",
+          "kana": "ムハンマラ",
+          "desc": "焼き赤パプリカとくるみのペースト",
+          "title_ja": "ムハンマラ（焼き赤パプリカとくるみのペースト）"
+        },
+        {
+          "slug": "sheikh-el-mahshi",
+          "orig": "شيخ المحشي",
+          "translit": "shaykh al-maḥshī",
+          "kana": "シェイク・エル・マハシー",
+          "desc": "肉を詰めたなすの煮込み",
+          "title_ja": "シェイク・エル・マハシー（肉を詰めたなすの煮込み）"
+        }
+      ]
+    },
+    {
+      "id": "phonetic",
+      "basis": "phonetic",
+      "label": "レバノン方言の発音からの転写",
+      "note": "日本語の定まった表記が見つからない料理名。レバノン（シャーム）方言の発音を、ラテン文字転写をもとに採録者が片仮名にした。長母音は「ー」、語頭の定冠詞は「エル」。",
+      "items": [
+        {
+          "slug": "batata-harra",
+          "orig": "بطاطا حرّة",
+          "translit": "baṭāṭā ḥarra",
+          "kana": "バターター・ハッラ",
+          "desc": "じゃがいものにんにくと唐辛子炒め",
+          "title_ja": "バターター・ハッラ（じゃがいものにんにくと唐辛子炒め）"
+        },
+        {
+          "slug": "fattet-hummus",
+          "orig": "فتّة حمّص",
+          "translit": "fattit ḥummuṣ",
+          "kana": "ファッテ・フムス",
+          "desc": "揚げパンとひよこ豆にヨーグルトソースをかけた料理",
+          "title_ja": "ファッテ・フムス（揚げパンとひよこ豆にヨーグルトソースをかけた料理）"
+        },
+        {
+          "slug": "hindbeh",
+          "orig": "هندباء بزيت",
+          "translit": "hindbā bi-zayt",
+          "kana": "ヒンダベ",
+          "desc": "野草ヒンダベと焼き玉ねぎのオリーブ油炒め",
+          "title_ja": "ヒンダベ（野草ヒンダベと焼き玉ねぎのオリーブ油炒め）"
+        },
+        {
+          "slug": "salatet-raheb",
+          "orig": "سلطة الراهب",
+          "translit": "salaṭat al-rāhib",
+          "kana": "サラタ・ラーヘブ",
+          "desc": "僧侶のサラダと呼ばれる焼きなすのサラダ",
+          "title_ja": "サラタ・ラーヘブ（僧侶のサラダと呼ばれる焼きなすのサラダ）"
+        },
+        {
+          "slug": "khiyar-bi-laban",
+          "orig": "خيار بلبن",
+          "translit": "khiyār bi-laban",
+          "kana": "キヤール・ビ・ラバン",
+          "desc": "きゅうりのヨーグルトサラダ",
+          "title_ja": "キヤール・ビ・ラバン（きゅうりのヨーグルトサラダ）"
+        },
+        {
+          "slug": "kibbeh-maqliyeh",
+          "orig": "كبّة مقليّة",
+          "translit": "kibba maqliyya",
+          "kana": "キッベ・マクリエ",
+          "desc": "羊肉の詰めものを入れた揚げキッベ",
+          "title_ja": "キッベ・マクリエ（羊肉の詰めものを入れた揚げキッベ）"
+        },
+        {
+          "slug": "kibbeh-bil-sanieh",
+          "orig": "كبّة بالصينيّة",
+          "translit": "kibba bi-l-ṣaniyya",
+          "kana": "キッベ・ビル・サニエ",
+          "desc": "天板で焼く層状のキッベ",
+          "title_ja": "キッベ・ビル・サニエ（天板で焼く層状のキッベ）"
+        },
+        {
+          "slug": "kibbeh-labanieh",
+          "orig": "كبّة لبنيّة",
+          "translit": "kibba labaniyya",
+          "kana": "キッベ・ラバニエ",
+          "desc": "キッベ団子のヨーグルト煮",
+          "title_ja": "キッベ・ラバニエ（キッベ団子のヨーグルト煮）"
+        },
+        {
+          "slug": "farouj-mishwi",
+          "orig": "فرّوج مشوي",
+          "translit": "farrūj mashwī",
+          "kana": "ファルージュ・ミシュウィ",
+          "desc": "にんにくソースを添えた焼き鶏",
+          "title_ja": "ファルージュ・ミシュウィ（にんにくソースを添えた焼き鶏）"
+        },
+        {
+          "slug": "makanek",
+          "orig": "مقانق",
+          "translit": "maqāniq",
+          "kana": "マカーニク",
+          "desc": "レモンで和えた羊の小さなソーセージ",
+          "title_ja": "マカーニク（レモンで和えた羊の小さなソーセージ）"
+        },
+        {
+          "slug": "shish-barak",
+          "orig": "شيش برك",
+          "translit": "shīsh barak",
+          "kana": "シーシュ・バラク",
+          "desc": "肉入りの小さな餃子のヨーグルト煮",
+          "title_ja": "シーシュ・バラク（肉入りの小さな餃子のヨーグルト煮）"
+        },
+        {
+          "slug": "yakhnet-bamia",
+          "orig": "يخنة بامية",
+          "translit": "yakhnat bāmya",
+          "kana": "ヤフネット・バミヤ",
+          "desc": "オクラとトマトの煮込み",
+          "title_ja": "ヤフネット・バミヤ（オクラとトマトの煮込み）"
+        },
+        {
+          "slug": "malfouf-mahshi",
+          "orig": "ملفوف محشي",
+          "translit": "malfūf maḥshī",
+          "kana": "マルフーフ・マフシー",
+          "desc": "キャベツに米と挽き肉を巻いて煮た料理",
+          "title_ja": "マルフーフ・マフシー（キャベツに米と挽き肉を巻いて煮た料理）"
+        },
+        {
+          "slug": "mdardara",
+          "orig": "مدرّدرة",
+          "translit": "mdardara",
+          "kana": "ムダルダラ",
+          "desc": "レンズ豆と米の炊き込みご飯",
+          "title_ja": "ムダルダラ（レンズ豆と米の炊き込みご飯）"
+        },
+        {
+          "slug": "sayyadiyeh",
+          "orig": "صيّاديّة",
+          "translit": "ṣayyādiyya",
+          "kana": "サイヤーディーヤ",
+          "desc": "白身魚と玉ねぎ風味の炊き込みご飯",
+          "title_ja": "サイヤーディーヤ（白身魚と玉ねぎ風味の炊き込みご飯）"
+        },
+        {
+          "slug": "samke-harra",
+          "orig": "سمكة حرّة",
+          "translit": "samaka ḥarra",
+          "kana": "サムケ・ハッラ",
+          "desc": "コリアンダーと唐辛子の辛い焼き魚",
+          "title_ja": "サムケ・ハッラ（コリアンダーと唐辛子の辛い焼き魚）"
+        },
+        {
+          "slug": "manakish-jibneh",
+          "orig": "مناقيش جبنة",
+          "translit": "manāqīsh jibna",
+          "kana": "マナキーシュ・ジブネ",
+          "desc": "チーズをのせた平焼きパン",
+          "title_ja": "マナキーシュ・ジブネ（チーズをのせた平焼きパン）"
+        },
+        {
+          "slug": "lahm-bi-ajeen",
+          "orig": "لحم بعجين",
+          "translit": "laḥm bi-ʿajīn",
+          "kana": "ラハム・ビ・アジーン",
+          "desc": "味つけ羊挽き肉をのせた小さな平焼きパン",
+          "title_ja": "ラハム・ビ・アジーン（味つけ羊挽き肉をのせた小さな平焼きパン）"
+        },
+        {
+          "slug": "sfiha-baalbakiyeh",
+          "orig": "صفيحة بعلبكيّة",
+          "translit": "ṣfīḥa baʿlabakkiyya",
+          "kana": "スフィーハ・バアルバキーヤ",
+          "desc": "羊肉と玉ねぎをのせたバアルベックの肉パイ",
+          "title_ja": "スフィーハ・バアルバキーヤ（羊肉と玉ねぎをのせたバアルベックの肉パイ）"
+        },
+        {
+          "slug": "kaak-asrouni",
+          "orig": "كعك عصروني",
+          "translit": "kaʿk ʿaṣrūnī",
+          "kana": "カアク・アスルーニ",
+          "desc": "ごまをまぶした輪形のパン",
+          "title_ja": "カアク・アスルーニ（ごまをまぶした輪形のパン）"
+        },
+        {
+          "slug": "markouk",
+          "orig": "خبز مرقوق",
+          "translit": "khubz marqūq",
+          "kana": "マルクーク",
+          "desc": "鉄板で焼く極薄のパン",
+          "title_ja": "マルクーク（鉄板で焼く極薄のパン）"
+        },
+        {
+          "slug": "shorbet-adas",
+          "orig": "شوربة عدس",
+          "translit": "shūrbat ʿadas",
+          "kana": "ショルバット・アダス",
+          "desc": "レンズ豆のスープ",
+          "title_ja": "ショルバット・アダス（レンズ豆のスープ）"
+        },
+        {
+          "slug": "shorbet-kishk",
+          "orig": "شوربة كشك",
+          "translit": "shūrbat kishk",
+          "kana": "ショルバット・キシュク",
+          "desc": "発酵ブルグルとヨーグルトの粉のスープ",
+          "title_ja": "ショルバット・キシュク（発酵ブルグルとヨーグルトの粉のスープ）"
+        },
+        {
+          "slug": "sfouf",
+          "orig": "سفوف",
+          "translit": "sfūf",
+          "kana": "スフーフ",
+          "desc": "ターメリック色のセモリナのケーキ",
+          "title_ja": "スフーフ（ターメリック色のセモリナのケーキ）"
+        },
+        {
+          "slug": "halawet-el-jibn",
+          "orig": "حلاوة الجبن",
+          "translit": "ḥalāwat al-jibn",
+          "kana": "ハラーウェット・ジブン",
+          "desc": "チーズ生地にアシュタとシロップを添えた菓子",
+          "title_ja": "ハラーウェット・ジブン（チーズ生地にアシュタとシロップを添えた菓子）"
+        },
+        {
+          "slug": "znoud-el-sitt",
+          "orig": "زنود الست",
+          "translit": "zunūd al-sitt",
+          "kana": "ズヌード・エル・シット",
+          "desc": "アシュタを巻いて揚げた薄いパイ菓子",
+          "title_ja": "ズヌード・エル・シット（アシュタを巻いて揚げた薄いパイ菓子）"
+        },
+        {
+          "slug": "riz-bi-haleeb",
+          "orig": "رز بحليب",
+          "translit": "ruzz bi-ḥalīb",
+          "kana": "リズ・ビ・ハリーブ",
+          "desc": "ミルクと米のライスプディング",
+          "title_ja": "リズ・ビ・ハリーブ（ミルクと米のライスプディング）"
+        },
+        {
+          "slug": "meghli",
+          "orig": "مغلي",
+          "translit": "mughlī",
+          "kana": "ムグリ",
+          "desc": "香辛料入りの米粉プディング",
+          "title_ja": "ムグリ（香辛料入りの米粉プディング）"
+        },
+        {
+          "slug": "makdous",
+          "orig": "مكدوس",
+          "translit": "makdūs",
+          "kana": "マクドゥース",
+          "desc": "なすにくるみと唐辛子を詰めた油漬け",
+          "title_ja": "マクドゥース（なすにくるみと唐辛子を詰めた油漬け）"
+        },
+        {
+          "slug": "kishk",
+          "orig": "كشك",
+          "translit": "kishk",
+          "kana": "キシュク",
+          "desc": "発酵させたブルグルとヨーグルトの乾燥粉",
+          "title_ja": "キシュク（発酵させたブルグルとヨーグルトの乾燥粉）"
+        },
+        {
+          "slug": "shankleesh",
+          "orig": "شنكليش",
+          "translit": "shanklīsh",
+          "kana": "シャンクリーシュ",
+          "desc": "丸く固めて熟成させたチーズ",
+          "title_ja": "シャンクリーシュ（丸く固めて熟成させたチーズ）"
+        },
+        {
+          "slug": "samak-bil-summaq",
+          "orig": "سمك بالسماق",
+          "translit": "samak bi-s-summāq",
+          "kana": "サマク・ビッスンマーク",
+          "desc": "スマックで味付けして焼く魚料理",
+          "title_ja": "サマク・ビッスンマーク（スマックで味付けして焼く魚料理）"
+        },
+        {
+          "slug": "kibbeh-mishwiyyeh",
+          "orig": "كبة مشوية",
+          "translit": "kibbe mashwiyye",
+          "kana": "キッベ・マシュウィーエ",
+          "desc": "炭火で焼くキッベ",
+          "title_ja": "キッベ・マシュウィーエ（炭火で焼くキッベ）"
+        },
+        {
+          "slug": "kibbet-rahib",
+          "orig": "كبة الراهب",
+          "translit": "kibbet ar-rāhib",
+          "kana": "キッベト・ラヒブ",
+          "desc": "肉を使わない修道士のキッベの煮込み",
+          "title_ja": "キッベト・ラヒブ（肉を使わない修道士のキッベの煮込み）"
+        },
+        {
+          "slug": "makhlouta",
+          "orig": "مخلوطة",
+          "translit": "makhlūṭa",
+          "kana": "マフルータ",
+          "desc": "豆と穀物をあわせた煮込み",
+          "title_ja": "マフルータ（豆と穀物をあわせた煮込み）"
+        },
+        {
+          "slug": "loubieh-bi-zait",
+          "orig": "لوبياء بزيت",
+          "translit": "lūbiyā bi-zayt",
+          "kana": "ルービエ・ビ・ザイト",
+          "desc": "さやいんげんのオリーブ油煮",
+          "title_ja": "ルービエ・ビ・ザイト（さやいんげんのオリーブ油煮）"
+        },
+        {
+          "slug": "shakriyeh",
+          "orig": "شاكرية",
+          "translit": "shākriyya",
+          "kana": "シャーキリーヤ",
+          "desc": "ヨーグルトで煮る羊肉の料理",
+          "title_ja": "シャーキリーヤ（ヨーグルトで煮る羊肉の料理）"
+        },
+        {
+          "slug": "layali-lubnan",
+          "orig": "ليالي لبنان",
+          "translit": "layālī lubnān",
+          "kana": "ラヤーリー・ルブナーン",
+          "desc": "セモリナのプディングにクリームを重ねた菓子",
+          "title_ja": "ラヤーリー・ルブナーン（セモリナのプディングにクリームを重ねた菓子）"
+        }
+      ]
+    }
+  ]
+}
