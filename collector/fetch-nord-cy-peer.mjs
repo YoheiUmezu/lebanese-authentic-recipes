@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Fetch a LIVE Lebanon (LB) WireGuard peer (endpoint IP + server PUBLIC key) from NordVPN's public API (no auth, no account).
+// Fetch a LIVE Cyprus (CY) WireGuard peer (endpoint IP + server PUBLIC key) from NordVPN's public API (no auth, no account).
 // gluetun's bundled NordVPN server list can be stale, so we pin gluetun to a current peer via custom WireGuard.
 // Outputs ONLY public server info — never any private key. This script does NOT connect to anything.
 // The country id is looked up at run time from the public countries endpoint (nothing is hard-coded).
 //
-//   node collector/fetch-nord-lb-peer.mjs                                    # human-readable list of candidates
-//   eval "$(node collector/fetch-nord-lb-peer.mjs --export)"                  # shell exports for docker compose
-//   node collector/fetch-nord-lb-peer.mjs --prefer lb3.nordvpn.com --export
+//   node collector/fetch-nord-cy-peer.mjs                                    # human-readable list of candidates
+//   eval "$(node collector/fetch-nord-cy-peer.mjs --export)"                  # shell exports for docker compose
+//   node collector/fetch-nord-cy-peer.mjs --prefer cy30.nordvpn.com --export
 const BASE = 'https://api.nordvpn.com/v1';
 const COUNTRIES_API = `${BASE}/servers/countries`;
-export const EXPECT_COUNTRY = 'LB';
+export const EXPECT_COUNTRY = 'CY';
 
 export function findCountryId(countries, code = EXPECT_COUNTRY) {
   const hit = (countries ?? []).find((c) => String(c.code).toUpperCase() === code);
@@ -19,7 +19,7 @@ export function findCountryId(countries, code = EXPECT_COUNTRY) {
 export const recommendationsUrl = (countryId) =>
   `${BASE}/servers/recommendations?filters[country_id]=${encodeURIComponent(countryId)}&filters[servers_technologies][identifier]=wireguard_udp&limit=200`;
 
-/** Pure: keep only ONLINE servers whose location country is LB and that expose a WireGuard public key. */
+/** Pure: keep only ONLINE servers whose location country is CY and that expose a WireGuard public key. */
 export function pickPeers(servers, prefer, expect = EXPECT_COUNTRY) {
   const peers = [];
   for (const s of servers ?? []) {
@@ -49,11 +49,11 @@ export async function main(argv = process.argv.slice(2), io = { log: console.log
   const prefer = argv.includes('--prefer') ? argv[argv.indexOf('--prefer') + 1] : process.env.NORD_PREFER_HOST || '';
   let id;
   try { id = findCountryId(await fetchJson(COUNTRIES_API)); } catch (e) { io.err(String(e.message ?? e)); return 1; }
-  if (id == null) { io.err('Lebanon not found in the NordVPN countries list'); return 1; }
+  if (id == null) { io.err('Cyprus not found in the NordVPN countries list'); return 1; }
   let servers;
   try { servers = await fetchJson(recommendationsUrl(id)); } catch (e) { io.err(String(e.message ?? e)); return 1; }
   const peers = pickPeers(servers, prefer);
-  if (!peers.length) { io.err('No online Lebanon WireGuard peer found'); return 1; }
+  if (!peers.length) { io.err('No online Cyprus WireGuard peer found'); return 1; }
   if (argv.includes('--export')) exportLines(peers[0]).forEach((l) => io.log(l));
   else for (const q of peers.slice(0, 8)) io.log(`${q.hostname}\t${q.ip}\tload=${q.load}\t${q.publicKey}`);
   return 0;

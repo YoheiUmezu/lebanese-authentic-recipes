@@ -7,9 +7,9 @@
 - [ ] [sources.md](sources.md) の各サイトの条件を再確認する（特に Mama's Lebanese Kitchen: 利用条件のページが無い。公開する前に運営者へ問い合わせる）。
 - [ ] Wikipedia / Wikibooks は説明的な User-Agent（Wikimedia は連絡先の明記を求める。個人のメールアドレスは入れず、運用者が用意した連絡先を使う）で、`/wiki/` だけを取得する（`/w/`・`/api/` は robots で禁止）。
 - [ ] `collector/.env` に NordVPN の WireGuard 秘密鍵を入れる（`.env.example` はプレースホルダのみ。**値はコミットしない・ログに出さない**）。
-- [ ] ピアを取得: `eval "$(node collector/fetch-nord-lb-peer.mjs --export)"`（公開 API・公開鍵のみ。レバノンの国 ID は公開 API から実行時に引く）。
+- [ ] ピアを取得: `eval "$(node collector/fetch-nord-cy-peer.mjs --export)"`（公開 API・公開鍵のみ。キプロス（CY）の国 ID は公開 API から実行時に引く）。
 - [ ] **トンネルを張る前に** ホストの公開 IP を `HOST_PUBLIC_IP` に入れる（値はファイル・ログに残さない）。
-- [ ] ゲート（国=LB かつ出口 IP ≠ `HOST_PUBLIC_IP`）が通る。通らなければ 1 件も取得されない。
+- [ ] ゲート（国=CY かつ出口 IP ≠ `HOST_PUBLIC_IP`）が通る。通らなければ 1 件も取得されない。
 - [ ] 初回は `COLLECT_LIMIT=3` で実行し、`raw/` の保存内容と `skip-log.jsonl` を確認する。
 - [ ] 抽出器（`pipeline/lib/extract-sites.mjs`）の出力を目で確認する。**セレクタは合成ページでしか検証していない。**
 - [ ] 料理名の読み（[titles.md](titles.md)）を、収集した出典の転写と照合する。

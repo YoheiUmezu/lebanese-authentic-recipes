@@ -13,5 +13,5 @@ COPY fixtures ./fixtures
 # raw/ is bind-mounted at /data/raw by docker-compose; nothing secret is baked into the image (HOST_PUBLIC_IP is a run-time env var only).
 ENV NODE_ENV=production
 USER pwuser
-# collect.mjs runs the VPN gate (LB exit + via the tunnel, see vpn-check) itself and aborts (non-zero) before any request if it fails.
+# collect.mjs runs the VPN gate (CY exit + via the tunnel, see vpn-check) itself and aborts (non-zero) before any request if it fails.
 ENTRYPOINT ["node", "src/collect.mjs", "--seeds", "/app/seeds.txt", "--out", "/data/raw"]

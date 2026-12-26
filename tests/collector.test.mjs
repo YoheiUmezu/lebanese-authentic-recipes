@@ -1,5 +1,5 @@
 // Collector: dry-run, idempotence, politeness (robots / 403 / 429 / captcha / login wall + skip log),
-// LB-egress + tunnel decision (HOST_PUBLIC_IP), peer selection, seeds.
+// CY-egress + tunnel decision (HOST_PUBLIC_IP), peer selection, seeds.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import { ROOT, tmpDir, rm, read } from './helpers.mjs';
 import { runCollect, fixtureFetchers, gatedRun, main as collectMain } from '../collector/src/collect.mjs';
 import { parseSeeds, robotsAllows, detectWall, readManifest } from '../collector/src/lib.mjs';
 import { decide, parseGeo, normalizeIp, main as vpnMain, EXPECT_COUNTRY, HOST_IP_ENV } from '../collector/src/vpn-check.mjs';
-import { findCountryId, pickPeers, exportLines, recommendationsUrl, main as peerMain } from '../collector/fetch-nord-lb-peer.mjs';
+import { findCountryId, pickPeers, exportLines, recommendationsUrl, main as peerMain } from '../collector/fetch-nord-cy-peer.mjs';
 
 const FIX = path.join(ROOT, 'collector/fixtures');
 const quiet = () => {};
@@ -96,15 +96,18 @@ test('detectWall / robotsAllows unit behaviour (English / Arabic / French wall p
   assert.equal(robotsAllows(robots, '/admin/x'), false);
 });
 
-test('egress decision: LB alone is NOT enough — it must also differ from the host IP', () => {
-  assert.equal(EXPECT_COUNTRY, 'LB');
-  const jp = (ip) => ({ country: 'LB', ip });
+test('egress decision: CY alone is NOT enough — it must also differ from the host IP', () => {
+  assert.equal(EXPECT_COUNTRY, 'CY');
+  const jp = (ip) => ({ country: 'CY', ip });
   assert.equal(decide([jp(TUNNEL_IP), jp(TUNNEL_IP)], { hostIp: HOST_IP }).ok, true);
-  // host is in Lebanon: LB country, but the same IP as the host → no tunnel → abort
+  // host is in Cyprus: CY country, but the same IP as the host → no tunnel → abort
   const same = decide([jp(HOST_IP)], { hostIp: HOST_IP });
   assert.equal(same.ok, false); assert.match(same.reason, /NOT going through the VPN tunnel/);
   assert.equal(decide([{ country: 'US', ip: TUNNEL_IP }], { hostIp: HOST_IP }).ok, false);
   assert.equal(decide([{ country: 'TR', ip: TUNNEL_IP }, jp(TUNNEL_IP)], { hostIp: HOST_IP }).ok, false);
+  // the Lebanon-exit failure mode: geolocation services disagree (FR vs LB) → must stay a failure
+  assert.equal(decide([{ country: 'FR', ip: TUNNEL_IP }, { country: 'LB', ip: TUNNEL_IP }], { hostIp: HOST_IP }).ok, false);
+  assert.equal(decide([jp(TUNNEL_IP), { country: 'LB', ip: TUNNEL_IP }], { hostIp: HOST_IP }).ok, false);
   assert.equal(decide([jp(null)], { hostIp: HOST_IP }).ok, false); // no egress IP reported → unverifiable
   assert.equal(decide([jp(TUNNEL_IP), jp('198.51.100.77')], { hostIp: HOST_IP }).ok, false); // endpoints disagree
   assert.equal(decide([{ error: 'timeout' }], { hostIp: HOST_IP }).ok, false);
@@ -114,8 +117,8 @@ test('egress decision: LB alone is NOT enough — it must also differ from the h
   assert.equal(decide([jp(TUNNEL_IP)], { hostIp: '' }).ok, false);
   assert.equal(decide([jp(TUNNEL_IP)], { hostIp: 'not-an-ip' }).ok, false);
   assert.equal(HOST_IP_ENV, 'HOST_PUBLIC_IP');
-  assert.deepEqual(parseGeo('lb\n'), { country: 'LB', ip: null });
-  assert.deepEqual(parseGeo(`{"country":"LB","ip":"${TUNNEL_IP}"}`), { country: 'LB', ip: TUNNEL_IP });
+  assert.deepEqual(parseGeo('cy\n'), { country: 'CY', ip: null });
+  assert.deepEqual(parseGeo(`{"country":"CY","ip":"${TUNNEL_IP}"}`), { country: 'CY', ip: TUNNEL_IP });
   assert.deepEqual(parseGeo('<html>'), { country: null, ip: null });
   assert.equal(normalizeIp('010.0.0.1'), '10.0.0.1'); assert.equal(normalizeIp('999.1.1.1'), null);
 });
@@ -131,33 +134,33 @@ test('HOST_PUBLIC_IP unset → abort BEFORE any network call and before work()',
   assert.equal(bad, 1); assert.equal(fetched, 0);
 });
 
-test('LB country but egress IP == host IP (no tunnel) aborts before ANY request: work() is never called', async () => {
+test('CY country but egress IP == host IP (no tunnel) aborts before ANY request: work() is never called', async () => {
   let worked = false; const out = [];
-  const code = await gatedRun(() => vpnMain(['--endpoint', 'https://geo.example/a'], { HOST_PUBLIC_IP: HOST_IP }, { log: (m) => out.push(m), err: (m) => out.push(m) }, geo('LB', HOST_IP)), async () => { worked = true; return 0; });
+  const code = await gatedRun(() => vpnMain(['--endpoint', 'https://geo.example/a'], { HOST_PUBLIC_IP: HOST_IP }, { log: (m) => out.push(m), err: (m) => out.push(m) }, geo('CY', HOST_IP)), async () => { worked = true; return 0; });
   assert.equal(code, 1); assert.equal(worked, false);
   assert.ok(out.join('\n').includes('NOT going through the VPN tunnel'));
 });
 
-test('non-LB egress aborts; LB egress through a different IP passes; no IP ever appears in the output', async () => {
+test('non-CY egress aborts; CY egress through a different IP passes; no IP ever appears in the output', async () => {
   let worked = false; const out = [];
   const io = { log: (m) => out.push(m), err: (m) => out.push(m) };
   const env = { HOST_PUBLIC_IP: HOST_IP };
   const us = await gatedRun(() => vpnMain(['--endpoint', 'https://geo.example/a'], env, io, geo('US', TUNNEL_IP)), async () => { worked = true; return 0; });
   assert.equal(us, 1); assert.equal(worked, false);
-  assert.ok(out.join('\n').includes('expected LB'));
-  const ok = await gatedRun(() => vpnMain(['--endpoint', 'https://geo.example/a'], env, io, geo('LB', TUNNEL_IP)), async () => { worked = true; return 0; });
+  assert.ok(out.join('\n').includes('expected CY'));
+  const ok = await gatedRun(() => vpnMain(['--endpoint', 'https://geo.example/a'], env, io, geo('CY', TUNNEL_IP)), async () => { worked = true; return 0; });
   assert.equal(ok, 0); assert.equal(worked, true);
   const all = out.join('\n');
   assert.ok(!all.includes(HOST_IP) && !all.includes(TUNNEL_IP), 'logs must not contain any IP address');
 });
 
-test('collector source: gate precedes playwright import; en-US / Asia/Beirut; TLS errors never ignored; politeness reasons present', () => {
+test('collector source: gate precedes playwright import; en-US / Asia/Nicosia; TLS errors never ignored; politeness reasons present', () => {
   const src = read('collector/src/collect.mjs');
   const calls = [...src.matchAll(/liveFetchers\(\)/g)].map((m) => m.index);
   assert.equal(calls.length, 2); // definition + a single call site
   assert.ok(calls[1] > src.indexOf('return gatedRun(')); // the only call is inside the gated work callback
   assert.ok(!/^import .*playwright/m.test(src)); // playwright is only imported dynamically, after the gate
-  assert.match(src, /locale: 'en-US'/); assert.match(src, /Asia\/Beirut/);
+  assert.match(src, /locale: 'en-US'/); assert.match(src, /Asia\/Nicosia/);
   assert.match(src, /ignoreHTTPSErrors: false/); assert.ok(!/ignoreHTTPSErrors: true/.test(src));
   for (const r of ['robots-disallow', 'http-', 'captcha', 'login-wall', 'host-blocked']) assert.ok(src.includes(r), r);
   // the host IP is never written anywhere by the collector code
@@ -166,22 +169,22 @@ test('collector source: gate precedes playwright import; en-US / Asia/Beirut; TL
   }
 });
 
-test('NordVPN peer fetcher: LB only, online only, valid key, public values only', () => {
+test('NordVPN peer fetcher: CY only, online only, valid key, public values only', () => {
   const pk = 'A'.repeat(43) + '=';
   const srv = (host, cc, status = 'online', key = pk) => ({ hostname: host, station: '203.0.113.7', status, load: 10, locations: [{ country: { code: cc } }], technologies: [{ identifier: 'wireguard_udp', metadata: [{ name: 'public_key', value: key }] }] });
-  assert.equal(findCountryId([{ id: 1, code: 'US' }, { id: 108, code: 'LB' }]), 108);
+  assert.equal(findCountryId([{ id: 1, code: 'US' }, { id: 108, code: 'CY' }]), 108);
   assert.match(recommendationsUrl(108), /country_id\]=108/);
-  const peers = pickPeers([srv('lb1', 'LB'), srv('us1', 'US'), srv('lb2', 'LB', 'offline'), srv('lb3', 'LB', 'online', 'bad'), srv('lb4', 'LB')], 'lb4');
-  assert.deepEqual(peers.map((p) => p.hostname), ['lb4', 'lb1']);
+  const peers = pickPeers([srv('cy1', 'CY'), srv('us1', 'US'), srv('cy2', 'CY', 'offline'), srv('cy3', 'CY', 'online', 'bad'), srv('cy4', 'CY')], 'cy4');
+  assert.deepEqual(peers.map((p) => p.hostname), ['cy4', 'cy1']);
   const lines = exportLines(peers[0]).join('\n');
   assert.match(lines, /VPN_ENDPOINT_IP='203\.0\.113\.7'/); assert.ok(!/PRIVATE/i.test(lines));
 });
-test('peer fetcher main: exits 1 when LB is absent or has no peer', async () => {
+test('peer fetcher main: exits 1 when CY is absent or has no peer', async () => {
   const io = { log: () => {}, err: () => {} };
   assert.equal(await peerMain([], io, async () => [{ id: 1, code: 'US' }]), 1);
-  assert.equal(await peerMain([], io, async (u) => (u.includes('countries') ? [{ id: 9, code: 'LB' }] : [])), 1);
+  assert.equal(await peerMain([], io, async (u) => (u.includes('countries') ? [{ id: 9, code: 'CY' }] : [])), 1);
   const out = []; const pk = 'B'.repeat(43) + '=';
-  const code = await peerMain(['--export'], { log: (l) => out.push(l), err: () => {} }, async (u) => (u.includes('countries') ? [{ id: 9, code: 'LB' }] : [{ hostname: 'lb9', station: '198.51.100.2', status: 'online', locations: [{ country: { code: 'LB' } }], technologies: [{ identifier: 'wireguard_udp', metadata: [{ name: 'public_key', value: pk }] }] }]));
+  const code = await peerMain(['--export'], { log: (l) => out.push(l), err: () => {} }, async (u) => (u.includes('countries') ? [{ id: 9, code: 'CY' }] : [{ hostname: 'cy9', station: '198.51.100.2', status: 'online', locations: [{ country: { code: 'CY' } }], technologies: [{ identifier: 'wireguard_udp', metadata: [{ name: 'public_key', value: pk }] }] }]));
   assert.equal(code, 0); assert.ok(out.some((l) => l.startsWith('export WIREGUARD_PUBLIC_KEY=')));
 });
 
@@ -213,12 +216,12 @@ test('seeds.txt: 55-65 dishes, parses, no duplicate URLs, https only, hosts deci
   assert.ok(sum.byRegion.national > 0);
 });
 
-test('compose / Dockerfile: lebanese-recipes names, no secrets, Beirut timezone, host IP passed through only', () => {
+test('compose / Dockerfile: lebanese-recipes names, no secrets, Nicosia timezone, host IP passed through only', () => {
   const c = read('collector/docker-compose.yml');
   assert.match(c, /^name: lebanese-recipes$/m);
   for (const n of ['lebanese-recipes-collector-host', 'lebanese-recipes-gluetun', 'lebanese-recipes-collector-gluetun', 'lebanese-recipes-collector:local']) assert.ok(c.includes(n), n);
   assert.ok(!/korean|chinese|italian/i.test(c));
-  assert.match(c, /TZ: Asia\/Beirut/);
+  assert.match(c, /TZ: Asia\/Nicosia/);
   assert.match(c, /HOST_PUBLIC_IP: \$\{HOST_PUBLIC_IP:-\}/);
   assert.ok(!/WIREGUARD_PRIVATE_KEY:\s*[A-Za-z0-9+/=]{20,}/.test(c));
   assert.match(read('collector/Dockerfile'), /LABEL project="lebanese-recipes"/);

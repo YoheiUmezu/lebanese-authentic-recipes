@@ -4,22 +4,22 @@
 # The compose project name is fixed to "lebanese-recipes": containers, networks and volumes are all prefixed lebanese-recipes-*
 # and labelled project=lebanese-recipes, so scripts/cleanup-docker.sh can remove exactly this project and nothing else.
 #
-# "egress country == LB" alone does not prove the traffic goes through the tunnel. The collector therefore also requires that its public IP
+# "egress country == CY" alone does not prove the traffic goes through the tunnel. The collector therefore also requires that its public IP
 # DIFFERS from the host's own public IP, which the operator passes in the shell at run time (never written to a file):
 #   export HOST_PUBLIC_IP="$(curl -s https://ipinfo.io/ip)"      # BEFORE the tunnel is started
 # Without HOST_PUBLIC_IP, or when the IPs are equal, the collector aborts before any request.
 #
-# Mode (a) — host NordVPN (Lebanon) is connected first; the container egresses through the host's route.
+# Mode (a) — host NordVPN (Cyprus; Lebanon exits fail the geolocation cross-check, see docs/vpn-exit.md) is connected first; the container egresses through the host's route.
 #   docker compose -f collector/docker-compose.yml --profile host run --rm collector-host
 #
 # Mode (b) — a gluetun container holds the NordVPN WireGuard (NordLynx) tunnel; the collector shares ITS network namespace
 #            (network_mode: service:gluetun). The host's routes, default gateway and Tailscale are never touched.
-#   eval "$(node collector/fetch-nord-lb-peer.mjs --export)"   # live LB peer (public info only)
+#   eval "$(node collector/fetch-nord-cy-peer.mjs --export)"   # live CY peer (public info only)
 #   the WireGuard private key must be in the shell environment (or collector/.env, gitignored)
 #   docker compose -f collector/docker-compose.yml --profile gluetun up --abort-on-container-exit collector-gluetun
 #   docker compose -f collector/docker-compose.yml --profile gluetun down
 #
-# In both modes the collector verifies (LB exit AND via the tunnel) BEFORE any request (collector/src/vpn-check.mjs) and aborts otherwise.
+# In both modes the collector verifies (CY exit AND via the tunnel) BEFORE any request (collector/src/vpn-check.mjs) and aborts otherwise.
 # Offline smoke test of the container (no VPN, no network): add  --dry-run --skip-vpn  to the run command.
 name: lebanese-recipes
 
@@ -62,8 +62,8 @@ services:
         required: false
     environment:
       WIREGUARD_PRIVATE_KEY: ${WIREGUARD_PRIVATE_KEY:-}   # passed through from the shell environment; never written to a tracked file
-      # Custom WireGuard pinned to a LIVE Lebanon peer from NordVPN's public API:
-      #   eval "$(node collector/fetch-nord-lb-peer.mjs --export)"
+      # Custom WireGuard pinned to a LIVE Cyprus peer from NordVPN's public API:
+      #   eval "$(node collector/fetch-nord-cy-peer.mjs --export)"
       VPN_SERVICE_PROVIDER: ${VPN_SERVICE_PROVIDER:-custom}
       VPN_TYPE: wireguard
       VPN_ENDPOINT_IP: ${VPN_ENDPOINT_IP:-}
@@ -71,7 +71,7 @@ services:
       WIREGUARD_PUBLIC_KEY: ${WIREGUARD_PUBLIC_KEY:-}
       WIREGUARD_ADDRESSES: ${WIREGUARD_ADDRESSES:-10.5.0.2/32}
       WIREGUARD_MTU: ${WIREGUARD_MTU:-1320}
-      TZ: Asia/Beirut
+      TZ: Asia/Nicosia
     restart: "no"
     # no published ports: the collector does not need inbound traffic
 

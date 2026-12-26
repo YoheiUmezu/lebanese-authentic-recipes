@@ -1,23 +1,23 @@
 #!/usr/bin/env node
 // VPN gate. BEFORE any request to a seed host, two conditions must BOTH hold, otherwise the run aborts (non-zero) and not a single request is made:
 //
-//   1. the public egress country is Lebanon (LB);
+//   1. the public egress country is Cyprus (CY) — the nearest Levant exit with consistent geolocation (Lebanon exits are not; see docs/vpn-exit.md);
 //   2. the egress goes through the VPN tunnel: the public IP is DIFFERENT from the host's own public IP.
 //
-// The host itself is NOT in Lebanon, but a country check alone still cannot tell a tunnel that is up from traffic leaking around it (a split tunnel,
+// A country check alone still cannot tell a tunnel that is up from traffic leaking around it (a split tunnel,
 // a stale route, a geolocation database that disagrees). The host's public IP is therefore supplied at run time
 // through the environment variable HOST_PUBLIC_IP (e.g.  HOST_PUBLIC_IP="$(curl -s https://ipinfo.io/ip)"  taken BEFORE the tunnel is up).
 // HOST_PUBLIC_IP unset / empty / not an IP address → abort. The value is only compared in memory: it is never written to a file or a log,
 // and the egress IP is never printed either (only the country code and pass/fail).
 //
-//   HOST_PUBLIC_IP=... node collector/src/vpn-check.mjs [--expect LB] [--endpoint URL ...]
+//   HOST_PUBLIC_IP=... node collector/src/vpn-check.mjs [--expect CY] [--endpoint URL ...]
 //   node collector/src/vpn-check.mjs --skip-vpn --dry-run      (ONLY allowed together with --dry-run)
 //
-// Exit codes: 0 verified · 1 not LB / not via the tunnel / unverifiable / endpoints disagree / HOST_PUBLIC_IP missing · 2 refused (bad usage, e.g. --skip-vpn without --dry-run)
+// Exit codes: 0 verified · 1 not CY / not via the tunnel / unverifiable / endpoints disagree / HOST_PUBLIC_IP missing · 2 refused (bad usage, e.g. --skip-vpn without --dry-run)
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-export const EXPECT_COUNTRY = 'LB';
+export const EXPECT_COUNTRY = 'CY';
 export const HOST_IP_ENV = 'HOST_PUBLIC_IP';
 // Endpoints that answer with both the public IP and the country code.
 export const DEFAULT_ENDPOINTS = ['https://ipinfo.io/json', 'https://ipwho.is/', 'https://ipapi.co/json/'];
@@ -63,7 +63,7 @@ export async function lookupGeo(endpoints, { fetchImpl = fetch, timeoutMs = 8000
 
 /**
  * Pure decision logic (testable).
- * ok only if: HOST_PUBLIC_IP is a valid IP, ≥1 endpoint answered, every answered country equals `expect` (LB),
+ * ok only if: HOST_PUBLIC_IP is a valid IP, ≥1 endpoint answered, every answered country equals `expect` (CY),
  * at least one endpoint reported the egress IP, all reported IPs agree, and that IP differs from the host's public IP.
  * Reasons never contain an IP address.
  */
@@ -75,7 +75,7 @@ export function decide(results, { expect = EXPECT_COUNTRY, hostIp } = {}) {
   if (!answered.length) return { ok: false, reason: 'no geolocation endpoint answered — cannot verify VPN' };
   const countries = [...new Set(answered.map((r) => r.country))];
   if (countries.length > 1) return { ok: false, reason: `endpoints disagree on the country (${countries.join(' / ')})`, countries };
-  if (countries[0] !== expect) return { ok: false, reason: `egress country is ${countries[0]}, expected ${expect} — connect NordVPN to a Lebanon server`, countries };
+  if (countries[0] !== expect) return { ok: false, reason: `egress country is ${countries[0]}, expected ${expect} — connect NordVPN to a Cyprus server`, countries };
   const ips = [...new Set(answered.map((r) => normalizeIp(r.ip)).filter(Boolean))];
   if (!ips.length) return { ok: false, reason: 'no endpoint reported the egress IP — cannot prove the traffic goes through the tunnel', countries };
   if (ips.length > 1) return { ok: false, reason: 'endpoints disagree on the egress IP', countries };
@@ -91,7 +91,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, io =
     'dry-run': { type: 'boolean', default: false },
   } });
   if (o['skip-vpn']) {
-    if (!o['dry-run']) { io.err('REFUSED: --skip-vpn is only permitted together with --dry-run (offline fixtures). Real collection requires a verified LB exit through the VPN tunnel.'); return 2; }
+    if (!o['dry-run']) { io.err('REFUSED: --skip-vpn is only permitted together with --dry-run (offline fixtures). Real collection requires a verified CY exit through the VPN tunnel.'); return 2; }
     io.log('VPN check SKIPPED (dry-run against local fixtures; no network traffic).');
     return 0;
   }
